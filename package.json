@@ -1,0 +1,12 @@
+{
+  "name": "usst-course-selection-helper",
+  "version": "1.0.0",
+  "private": true,
+  "description": "上理选课页面用户脚本",
+  "scripts": {
+    "test": "node --test tests/course-helper.test.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
