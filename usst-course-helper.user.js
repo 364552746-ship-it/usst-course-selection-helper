@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         上理选课辅助
 // @namespace    usst-course-plan-local
-// @version      1.0.0
+// @version      1.1.0
 // @description  根据教学班号和教师匹配可见选课按钮，由用户启动
 // @match        https://jwgl.usst.edu.cn/jwglxt/xsxk/zzxkyzb_cxZzxkYzbIndex.html*
 // @grant        none
@@ -15,15 +15,8 @@
   /* 教师和班号来自选课截图 | Teachers and class IDs come from the supplied screenshots */
   const plan = [
     { name: "数字电子技术", code: "12002070", options: [{ id: "12002070-03", teacher: "陈国平" }] },
-    { name: "信号与系统", code: "12000731", options: [
-      { id: "12000731-02", teacher: "朱俊杰" },
-      { id: "12000731-01", teacher: "李林" }
-    ] },
-    { name: "单片机原理", code: "12002940", options: [
-      { id: "12002940-07", teacher: "杨海马" },
-      { id: "12002940-02", teacher: "丁学明" },
-      { id: "12002940-01", teacher: "秦晓飞" }
-    ] },
+    { name: "信号与系统", code: "12000731", options: [{ id: "12000731-09", teacher: "李萍" }] },
+    { name: "单片机原理", code: "12002940", options: [{ id: "12002940-02", teacher: "丁学明" }] },
     { name: "毛泽东思想", code: "32000120", options: [
       { id: "32000120-06", teacher: "杨冬磊" },
       { id: "32000120-07", teacher: "杨冬磊" }

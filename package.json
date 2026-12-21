@@ -1,6 +1,6 @@
 {
   "name": "usst-course-selection-helper",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "上理选课页面用户脚本",
   "scripts": {

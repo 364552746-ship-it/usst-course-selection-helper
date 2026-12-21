@@ -26,21 +26,34 @@ test("计划包含八门待选课程", () => {
   assert.equal(plan.length, 8);
   assert.equal(new Set(plan.map((group) => group.code)).size, 8);
 });
-test("首选禁选时使用下一位教师", () => {
-  const result = decide(micro, [row("12002940-07", "杨海马", "禁选"), row("12002940-02", "丁学明")]);
+test("只选择当前指定的单片机教师", () => {
+  const result = decide(micro, [row("12002940-07", "杨海马"), row("12002940-02", "丁学明")]);
   assert.equal(result.id, "12002940-02");
 });
 test("已选其他班时保留原班", () => {
   assert.equal(decide(micro, [row("12002940-06", "肖儿良", "已选", true), row("12002940-07", "杨海马")]).kind, "manual");
 });
 test("已选目标班时跳过", () => {
-  assert.equal(decide(micro, [row("12002940-07", "杨海马", "已选", true)]).kind, "done");
+  assert.equal(decide(micro, [row("12002940-02", "丁学明", "已选", true)]).kind, "done");
 });
 test("教师不匹配时跳过", () => {
-  assert.equal(decide(micro, [row("12002940-07", "其他教师")]).kind, "unavailable");
+  assert.equal(decide(micro, [row("12002940-02", "其他教师")]).kind, "unavailable");
 });
 test("禁选和已满不点击", () => {
   assert.equal(actionIn({ innerText: "禁选" }), null);
   assert.equal(actionIn({ innerText: "已满" }), null);
   assert.equal(actionIn({ innerText: "选课", querySelectorAll: () => [button] }), button);
+});
+
+test("当前专业课班号和教师匹配", () => {
+  for (const [code, id, teacher] of [
+    ["12000731", "12000731-09", "李萍"],
+    ["12002940", "12002940-02", "丁学明"],
+    ["12002070", "12002070-03", "陈国平"]
+  ]) {
+    const group = plan.find((item) => item.code === code);
+    assert.equal(group.options.length, 1);
+    assert.equal(group.options[0].id, id);
+    assert.equal(group.options[0].teacher, teacher);
+  }
 });
